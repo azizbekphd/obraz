@@ -11,9 +11,9 @@
     <link rel="icon" href="./icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/icon-192.png">
     <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./styles.css?v=2">
     <script src="./cards.js" defer></script>
-    <script src="./app.js" defer></script>
+    <script src="./app.js?v=2" defer></script>
   </head>
   <body>
     <div class="app">
@@ -27,7 +27,10 @@
           <span>obraz<span class="brand-dot">.</span></span>
         </div>
         <div class="header-tools">
-          <span class="counter" id="counter" aria-label="Kartochka tartibi">1 <span>/ 60</span></span>
+          <span class="counter" id="counter" aria-label="Topilgan kartochkalar">0 <span>/ 60</span></span>
+          <button class="icon-button undo" id="undo" type="button" aria-label="Oxirgi javobni bekor qilish" title="Bekor qilish" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 3 10l5 5M3 10h10a6 6 0 0 1 0 12"></path></svg>
+          </button>
           <button class="icon-button picker-toggle" id="open-picker" type="button" aria-label="Son tanlash" title="Son tanlash" aria-haspopup="dialog" aria-controls="card-picker">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="5" height="5" rx="1.2"></rect><rect x="15" y="4" width="5" height="5" rx="1.2"></rect><rect x="4" y="15" width="5" height="5" rx="1.2"></rect><rect x="15" y="15" width="5" height="5" rx="1.2"></rect></svg>
           </button>
@@ -52,19 +55,21 @@
                 </span>
               </span>
             </button>
+            <span class="swipe-stamp stamp-again" aria-hidden="true">Qiynaldim</span>
+            <span class="swipe-stamp stamp-known" aria-hidden="true">Bildim</span>
           </div>
           <p class="card-caption" id="card-caption">Bosib aylantiring</p>
         </div>
 
-        <nav class="controls" aria-label="Kartochkalarni almashtirish">
-          <button class="nav-button previous" id="previous" type="button" aria-label="Oldingi kartochka" title="Oldingi">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"></path></svg>
+        <nav class="controls" aria-label="Javobni baholash">
+          <button class="nav-button previous" id="previous" type="button" aria-label="Qiynaldim — takrorlash" title="Qiynaldim">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
           </button>
           <button class="icon-button shuffle" id="shuffle" type="button" aria-label="Aralashtirish" title="Aralashtirish" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2.4c4.5 0 8.6 12 13.2 12H21m-4-4 4 4-4 4M3 18h2.4c1.8 0 3.6-2 5.2-4.5M13.5 9c1.7-2 3.4-3 5.1-3H21m-4-4 4 4-4 4"></path></svg>
           </button>
-          <button class="nav-button next" id="next" type="button" aria-label="Keyingi kartochka" title="Keyingi">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6M4 12h12"></path></svg>
+          <button class="nav-button next" id="next" type="button" aria-label="Bildim — to‘g‘ri topdim" title="Bildim">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
           </button>
         </nav>
       </main>

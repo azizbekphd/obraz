@@ -3,12 +3,16 @@
 60 ta son → obraz flip-kartochkasi. Telefon va planshet uchun.
 
 - Kartochkani bosing — rasm ochiladi.
-- Chapga yoki o‘ngga suring — kartochka almashadi.
+- O‘ngga suring yoki ✓ ni bosing — to‘g‘ri topdingiz, kartochka shu mashqdan chiqadi.
+- Chapga suring yoki × ni bosing — qiynaldingiz, kartochka taxminan 4 ta javobdan keyin takrorlanadi.
+- Yuqoridagi ↶ belgisi oxirgi javobni bekor qiladi.
 - Aralashtirish belgisi — tasodifiy yoki son bo‘yicha tartib.
 - Yuqoridagi katakchalar — kerakli sonni tanlash.
-- Kompyuterda: ← / →, kartochka ustida Enter yoki Space.
+- Kompyuterda: ← qiynaldim, → bildim; Enter yoki Space kartochkani aylantiradi.
 
-Oxirgi ochilgan kartochka va tartib shu brauzerda eslab qolinadi.
+Yuqoridagi hisoblagich topilgan kartochkalarni sanaydi. Hammasi topilgach,
+kartochkani bosib yangi mashqni boshlash mumkin. Natijalar, takrorlash navbati,
+oxirgi ochilgan kartochka va tartib shu brauzerda eslab qolinadi.
 Rasmlarning oxirgi tuzatilgan variantlari ishlatilgan. 61 kiritilmagan.
 Tayyor bo‘lmagan sonlar ro‘yxatda ko‘rsatilmaydi.
 
