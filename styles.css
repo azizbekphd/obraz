@@ -49,7 +49,7 @@ svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColo
 .undo svg { width: 21px; height: 21px; }
 
 .study { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 0 26px; gap: 16px; }
-.card-area { width: min(100%, 580px, calc(100svh - 235px)); }
+.card-area { width: min(100%, 580px, calc(100svh - 336px)); }
 .card-stage { position: relative; aspect-ratio: 1; perspective: 1600px; -webkit-perspective: 1600px; }
 .card-stage.is-dragging { transform: translateX(var(--swipe-x, 0px)) rotate(var(--swipe-rotation, 0deg)); }
 .swipe-stamp { position: absolute; top: 24px; z-index: 2; padding: 10px 14px; border: 2px solid; border-radius: 10px; background: #fffdf7f0; font-size: 18px; font-weight: 700; pointer-events: none; opacity: 0; }
@@ -79,6 +79,14 @@ svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColo
 .card-caption.is-answer { color: var(--ink); font-size: 14px; font-weight: 550; letter-spacing: .15px; }
 
 .controls { display: flex; align-items: center; justify-content: center; gap: 25px; }
+.control-panel { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 100%; }
+.session-actions { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.session-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 550; white-space: nowrap; }
+.session-button svg { width: 16px; height: 16px; stroke-width: 1.7; flex-shrink: 0; }
+.session-button:hover { background: #e9e6dc; }
+.session-button:disabled { opacity: .45; }
+.session-button[data-active="true"] { color: #7c4931; background: #e8d8c7; border-color: #dcc8b2; }
+.review-count { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; border-radius: 50%; padding: 0 4px; color: #914d32; background: #e8d8c7; font-size: 10px; }
 .nav-button { width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; border: 1px solid #d9ddcf; border-radius: 50%; padding: 0; background: transparent; transition: background .18s, transform .18s; }
 .nav-button:hover { background: #e7e9de; }
 .nav-button:active { transform: scale(.93); }
@@ -111,7 +119,7 @@ body.picker-open { overflow: hidden; }
 @media (min-width: 700px) {
   .app { padding: max(28px, env(safe-area-inset-top)) 48px max(28px, env(safe-area-inset-bottom)); }
   .study { gap: 20px; padding-top: 32px; }
-  .card-area { width: min(100%, 580px, calc(100svh - 249px - max(28px, env(safe-area-inset-top)) - max(28px, env(safe-area-inset-bottom)))); }
+  .card-area { width: min(100%, 580px, calc(100svh - 307px - max(28px, env(safe-area-inset-top)) - max(28px, env(safe-area-inset-bottom)))); }
   .card-face, .flashcard { border-radius: 34px; }
   .card-caption { margin-top: 21px; }
   .card-number { font-size: 240px; }
@@ -125,17 +133,21 @@ body.picker-open { overflow: hidden; }
   .number-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
   .study { gap: 10px; padding-top: 18px; padding-bottom: 16px; }
   .card-caption { margin-top: 12px; }
+  .card-area { width: min(100%, 580px, calc(100svh - 300px)); }
 }
 
 @media (orientation: landscape) and (max-height: 600px) {
   .app { padding: max(10px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); }
   .topbar { min-height: 44px; }
   .brand { font-size: 24px; }
-  .study { flex-direction: row; gap: 30px; padding: 8px 0; }
+  .study { flex-direction: row; gap: 20px; padding: 8px 0; }
   .card-area { width: min(60vw, 400px, calc(100svh - 118px - env(safe-area-inset-top) - env(safe-area-inset-bottom))); }
   .card-number { font-size: clamp(100px, 40svh, 200px); }
   .card-caption { margin-top: 8px; height: 20px; line-height: 20px; font-size: 11px; }
   .controls { flex-direction: column; gap: 12px; }
+  .control-panel { flex-direction: row; gap: 14px; }
+  .session-actions { flex-direction: column; gap: 10px; width: 144px; }
+  .session-button { width: 100%; padding-left: 8px; padding-right: 8px; }
   .nav-button { width: 48px; height: 48px; }
   .shuffle { width: 44px; height: 44px; }
   .card-face, .flashcard { border-radius: 22px; }

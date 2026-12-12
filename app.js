@@ -33,6 +33,38 @@
   let completed = false;
   let grading = false;
   let lastAnswer = null;
+  let reviewOnly = false;
+  let reviewIds = [];
+
+  function validIds(value) {
+    return Array.isArray(value) ? [...new Set(value.filter(id => byId.has(id)))] : [];
+  }
+
+  function validRatings(value) {
+    const result = {};
+    if (value && typeof value === "object") {
+      for (const [id, rating] of Object.entries(value)) {
+        if (byId.has(id) && ["known", "again"].includes(rating)) result[id] = rating;
+      }
+    }
+    return result;
+  }
+
+  function validReset(value) {
+    if (!value || !byId.has(value.current)) return null;
+    const restoredRatings = validRatings(value.ratings);
+    const restoredIds = validIds(value.reviewIds);
+    const inReview = value.reviewOnly === true && restoredIds.length > 0;
+    const active = inReview ? restoredIds : sortedIds;
+    return {
+      current: inReview && !restoredIds.includes(value.current) ? restoredIds[0] : value.current,
+      ratings: restoredRatings,
+      reviews: validReviews(value.reviews).filter(item => restoredRatings[item.id] === "again"),
+      attempts: Number.isSafeInteger(value.attempts) && value.attempts >= 0 ? value.attempts : 0,
+      reviewOnly: inReview, reviewIds: restoredIds,
+      completed: value.completed === true && active.every(id => restoredRatings[id] === "known")
+    };
+  }
 
   function validReviews(value) {
     if (!Array.isArray(value)) return [];
@@ -59,16 +91,17 @@
       const savedIndex = order.indexOf(saved.current);
       if (savedIndex >= 0) index = savedIndex;
       hintSeen = saved.hintSeen === true;
-      if (saved.ratings && typeof saved.ratings === "object") {
-        for (const [id, rating] of Object.entries(saved.ratings)) {
-          if (byId.has(id) && ["known", "again"].includes(rating)) ratings[id] = rating;
-        }
-      }
+      ratings = validRatings(saved.ratings);
       attempts = Number.isSafeInteger(saved.attempts) && saved.attempts >= 0 ? saved.attempts : 0;
       reviews = validReviews(saved.reviews).filter(item => ratings[item.id] === "again");
-      completed = saved.completed === true && knownCount() === cards.length;
+      reviewIds = validIds(saved.reviewIds);
+      reviewOnly = saved.reviewOnly === true && reviewIds.length > 0;
+      if (reviewOnly && !reviewIds.includes(order[index])) index = order.indexOf(reviewIds[0]);
+      completed = saved.completed === true && knownCount() === studyIds().length;
       const undo = saved.lastAnswer;
-      if (undo && byId.has(undo.id)
+      if (undo?.kind === "reset" && validReset(undo.state)) {
+        lastAnswer = { kind: "reset", state: validReset(undo.state) };
+      } else if (undo && byId.has(undo.id)
         && [null, "known", "again"].includes(undo.previousRating)
         && Number.isSafeInteger(undo.attempts) && undo.attempts >= 0) {
         lastAnswer = {
@@ -85,7 +118,7 @@
     try {
       localStorage.setItem(storageKey, JSON.stringify({
         current: order[index], order, shuffled, hintSeen,
-        ratings, reviews, attempts, completed, lastAnswer
+        ratings, reviews, attempts, completed, lastAnswer, reviewOnly, reviewIds
       }));
     } catch {
       // Private browsing and storage limits do not block the cards.
@@ -96,8 +129,12 @@
     return byId.get(order[index]);
   }
 
+  function studyIds() {
+    return reviewOnly ? reviewIds : sortedIds;
+  }
+
   function knownCount() {
-    return Object.values(ratings).filter(rating => rating === "known").length;
+    return studyIds().filter(id => ratings[id] === "known").length;
   }
 
   function updateControls() {
@@ -107,8 +144,20 @@
     $("open-picker").disabled = grading;
     undoButton.hidden = !lastAnswer;
     undoButton.disabled = grading;
+    undoButton.setAttribute("aria-label", lastAnswer?.kind === "reset"
+      ? "Qaytadan boshlashni bekor qilish" : "Oxirgi javobni bekor qilish");
     cardButton.disabled = grading;
     cardButton.setAttribute("aria-busy", String(grading));
+    $("reset-study").disabled = grading;
+    const difficult = Object.values(ratings).filter(rating => rating === "again").length;
+    $("review-missed").disabled = grading || (!reviewOnly && difficult === 0);
+    $("review-missed").dataset.active = String(reviewOnly);
+    $("review-text").textContent = reviewOnly ? "Barchasi" : "Qiynalganlar";
+    $("review-count").textContent = String(difficult);
+    $("review-count").hidden = reviewOnly || difficult === 0;
+    $("review-missed").setAttribute("aria-label", reviewOnly
+      ? "Barcha kartochkalarga qaytish"
+      : "Qiynalgan " + difficult + " ta kartochkani qaytarish");
   }
 
   function updateFace() {
@@ -118,10 +167,11 @@
       cardButton.classList.remove("is-flipped");
       cardButton.classList.add("is-complete");
       cardButton.setAttribute("aria-pressed", "false");
-      cardButton.setAttribute("aria-label", cards.length + " ta kartochka topildi. Qaytadan boshlash");
+      cardButton.setAttribute("aria-label", studyIds().length + " ta kartochka topildi. "
+        + (reviewOnly ? "Barchasiga qaytish" : "Qaytadan boshlash"));
       front.setAttribute("aria-hidden", "false");
       back.setAttribute("aria-hidden", "true");
-      caption.textContent = "Qaytadan boshlash";
+      caption.textContent = reviewOnly ? "Barchasiga qaytish" : "Qaytadan boshlash";
       caption.classList.add("is-answer");
       return;
     }
@@ -150,7 +200,9 @@
   }
 
   function updatePicker() {
+    $("picker-title").textContent = reviewOnly ? "Qiynalganlar" : "Son tanlang";
     for (const button of $("number-grid").children) {
+      button.hidden = reviewOnly && !reviewIds.includes(button.dataset.id);
       const selected = button.dataset.id === order[index];
       button.setAttribute("aria-current", String(selected));
       const rating = ratings[button.dataset.id] || "";
@@ -175,9 +227,11 @@
       image.src = card.image;
     }
     const known = knownCount();
-    $("counter").innerHTML = known + " <span>/ " + cards.length + "</span>";
-    $("counter").setAttribute("aria-label", known + " / " + cards.length + " kartochka topildi");
-    $("progress").style.width = (known / cards.length * 100) + "%";
+    const total = studyIds().length;
+    $("counter").innerHTML = known + " <span>/ " + total + "</span>";
+    $("counter").setAttribute("aria-label", known + " / " + total
+      + (reviewOnly ? " qiynalgan kartochka topildi" : " kartochka topildi"));
+    $("progress").style.width = (known / total * 100) + "%";
     shuffleButton.setAttribute("aria-pressed", String(shuffled));
     updatePicker();
     updateControls();
@@ -192,8 +246,8 @@
       ], { duration: 180, easing: "ease-out" });
     }
     $("announcement").textContent = completed
-      ? cards.length + " ta kartochka topildi. Qaytadan boshlash mumkin."
-      : card.id + ". " + known + " / " + cards.length + " topildi";
+      ? total + " ta kartochka topildi. " + (reviewOnly ? "Barchasiga qaytish mumkin." : "Qaytadan boshlash mumkin.")
+      : card.id + ". " + known + " / " + total + " topildi";
     preload(order[(index + 1) % order.length]);
     preload(order[(index - 1 + order.length) % order.length]);
     save();
@@ -202,13 +256,8 @@
   function flip() {
     if (grading) return;
     if (completed) {
-      ratings = {};
-      reviews = [];
-      attempts = 0;
-      lastAnswer = null;
-      completed = false;
-      index = 0;
-      render();
+      if (reviewOnly) toggleReview();
+      else resetStudy();
       return;
     }
     hintSeen = true;
@@ -218,22 +267,70 @@
     save();
   }
 
+  function resetStudy() {
+    if (grading) return;
+    lastAnswer = {
+      kind: "reset",
+      state: {
+        current: order[index], ratings: { ...ratings },
+        reviews: reviews.map(item => ({ ...item })), attempts,
+        reviewOnly, reviewIds: [...reviewIds], completed
+      }
+    };
+    ratings = {};
+    reviews = [];
+    attempts = 0;
+    reviewOnly = false;
+    reviewIds = [];
+    completed = false;
+    index = 0;
+    pointer = null;
+    ignoreClickUntil = 0;
+    clearSwipe();
+    render();
+    $("announcement").textContent = "Mashq qaytadan boshlandi. Bekor qilish mumkin.";
+  }
+
+  function toggleReview() {
+    if (grading) return;
+    if (reviewOnly) {
+      reviewOnly = false;
+      reviewIds = [];
+      const next = nextToStudy();
+      completed = next < 0;
+      if (!completed) index = next;
+    } else {
+      const difficult = order.filter(id => ratings[id] === "again");
+      if (!difficult.length) return;
+      reviewOnly = true;
+      reviewIds = difficult;
+      completed = false;
+      index = order.indexOf(difficult[0]);
+    }
+    hintSeen = true;
+    pointer = null;
+    ignoreClickUntil = 0;
+    clearSwipe();
+    render();
+  }
+
   function nextToStudy() {
+    const active = new Set(studyIds());
     const due = reviews.filter(item => item.after <= attempts
-      && ratings[item.id] !== "known" && item.id !== order[index])
+      && active.has(item.id) && ratings[item.id] !== "known" && item.id !== order[index])
       .sort((a, b) => a.after - b.after);
     if (due.length) return order.indexOf(due[0].id);
     for (let step = 1; step <= order.length; step++) {
       const candidate = (index + step) % order.length;
       const id = order[candidate];
-      if (ratings[id] !== "known" && !reviews.some(item => item.id === id && item.after > attempts)) {
+      if (active.has(id) && ratings[id] !== "known" && !reviews.some(item => item.id === id && item.after > attempts)) {
         return candidate;
       }
     }
     // If only difficult cards remain, repeat them without an empty waiting state.
     for (let step = 1; step <= order.length; step++) {
       const candidate = (index + step) % order.length;
-      if (ratings[order[candidate]] !== "known") return candidate;
+      if (active.has(order[candidate]) && ratings[order[candidate]] !== "known") return candidate;
     }
     return -1;
   }
@@ -280,17 +377,36 @@
     clearSwipe();
     render(true, direction);
     $("announcement").textContent = (rating === "known" ? "Bildim. " : "Qiynaldim. Yana takrorlanadi. ")
-      + (completed ? cards.length + " ta kartochka topildi." : "Keyingi son " + current().id);
+      + (completed ? studyIds().length + " ta kartochka topildi." : "Keyingi son " + current().id);
   }
 
   function undoAnswer() {
     if (!lastAnswer || grading) return;
     ignoreClickUntil = 0;
     const previous = lastAnswer;
+    if (previous.kind === "reset") {
+      const restored = previous.state;
+      ratings = { ...restored.ratings };
+      reviews = restored.reviews.map(item => ({ ...item }));
+      attempts = restored.attempts;
+      reviewOnly = restored.reviewOnly;
+      reviewIds = [...restored.reviewIds];
+      completed = restored.completed;
+      index = order.indexOf(restored.current);
+      lastAnswer = null;
+      clearSwipe();
+      render();
+      $("announcement").textContent = "Oldingi mashq va natijalar tiklandi.";
+      return;
+    }
     if (previous.previousRating) ratings[previous.id] = previous.previousRating;
     else delete ratings[previous.id];
     reviews = previous.reviews.map(item => ({ ...item }));
     attempts = previous.attempts;
+    if (reviewOnly && !reviewIds.includes(previous.id)) {
+      reviewOnly = false;
+      reviewIds = [];
+    }
     index = order.indexOf(previous.id);
     completed = false;
     lastAnswer = null;
@@ -396,6 +512,8 @@
   $("previous").addEventListener("click", () => { gradeAnswer("again"); });
   $("next").addEventListener("click", () => { gradeAnswer("known"); });
   undoButton.addEventListener("click", undoAnswer);
+  $("reset-study").addEventListener("click", resetStudy);
+  $("review-missed").addEventListener("click", toggleReview);
   shuffleButton.addEventListener("click", shuffleDeck);
 
   $("open-picker").addEventListener("click", () => {

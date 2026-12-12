@@ -11,9 +11,9 @@
     <link rel="icon" href="./icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/icon-192.png">
     <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="stylesheet" href="./styles.css?v=2">
-    <script src="./cards.js" defer></script>
-    <script src="./app.js?v=2" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=3">
+    <script src="./cards.js?v=3" defer></script>
+    <script src="./app.js?v=3" defer></script>
   </head>
   <body>
     <div class="app">
@@ -61,7 +61,8 @@
           <p class="card-caption" id="card-caption">Bosib aylantiring</p>
         </div>
 
-        <nav class="controls" aria-label="Javobni baholash">
+        <div class="control-panel">
+          <nav class="controls" aria-label="Javobni baholash">
           <button class="nav-button previous" id="previous" type="button" aria-label="Qiynaldim — takrorlash" title="Qiynaldim">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
           </button>
@@ -71,7 +72,19 @@
           <button class="nav-button next" id="next" type="button" aria-label="Bildim — to‘g‘ri topdim" title="Bildim">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
           </button>
-        </nav>
+          </nav>
+          <div class="session-actions" aria-label="Mashqni boshqarish">
+            <button class="session-button" id="reset-study" type="button" aria-label="Qaytadan boshlash" title="Qaytadan boshlash">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9a8 8 0 1 0 .2 5.4M19.5 4v5h-5"></path></svg>
+              <span>Qaytadan</span>
+            </button>
+            <button class="session-button" id="review-missed" type="button" aria-label="Qiynalgan kartochkalarni qaytarish" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"></path></svg>
+              <span id="review-text">Qiynalganlar</span>
+              <span class="review-count" id="review-count" hidden></span>
+            </button>
+          </div>
+        </div>
       </main>
       <div class="progress-track" aria-hidden="true"><span id="progress"></span></div>
     </div>

@@ -6,6 +6,8 @@
 - O‘ngga suring yoki ✓ ni bosing — to‘g‘ri topdingiz, kartochka shu mashqdan chiqadi.
 - Chapga suring yoki × ni bosing — qiynaldingiz, kartochka taxminan 4 ta javobdan keyin takrorlanadi.
 - Yuqoridagi ↶ belgisi oxirgi javobni bekor qiladi.
+- «Qaytadan» — barcha natijalarni tozalab, mashqni boshidan boshlash. ↶ bilan resetni ham qaytarish mumkin.
+- «Qiynalganlar» — faqat hozircha qiynalgan kartochkalarni takrorlash; «Barchasi» bilan umumiy mashqqa qaytish. Oldingi to‘g‘ri javoblar saqlanadi.
 - Aralashtirish belgisi — tasodifiy yoki son bo‘yicha tartib.
 - Yuqoridagi katakchalar — kerakli sonni tanlash.
 - Kompyuterda: ← qiynaldim, → bildim; Enter yoki Space kartochkani aylantiradi.
