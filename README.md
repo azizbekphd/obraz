@@ -1,6 +1,6 @@
 # Obraz
 
-60 ta son → obraz flip-kartochkasi. Telefon va planshet uchun.
+72 ta son → obraz flip-kartochkasi. Telefon va planshet uchun.
 
 - Kartochkani bosing — rasm ochiladi.
 - O‘ngga suring yoki ✓ ni bosing — to‘g‘ri topdingiz, kartochka shu mashqdan chiqadi.

@@ -26,14 +26,45 @@ window.MNEMO_CARDS = Object.freeze([
     "image": "./assets/cards/10.webp"
   },
   {
+    "id": "15",
+    "label": "Tilla",
+    "image": "./assets/cards/15.webp?v=20261215"
+  },
+  {
+    "id": "16",
+    "label": "Tabib",
+    "image": "./assets/cards/16.webp?v=20261215"
+  },
+  {
+    "id": "17",
+    "label": "Taka",
+    "image": "./assets/cards/17.webp?v=20261215"
+  },
+  {
+    "id": "19",
+    "label": "Tigr",
+    "image": "./assets/cards/19.webp?v=20261215"
+  },
+  {
     "id": "20",
-    "label": "Nazoratchi",
-    "image": "./assets/cards/20.webp"
+    "label": "Nayza",
+    "image": "./assets/cards/20.webp?v=20261215",
+    "revision": 2
+  },
+  {
+    "id": "22",
+    "label": "Non",
+    "image": "./assets/cards/22.webp?v=20261215"
+  },
+  {
+    "id": "23",
+    "label": "Neymar",
+    "image": "./assets/cards/23.webp?v=20261215"
   },
   {
     "id": "24",
     "label": "Narvon",
-    "image": "./assets/cards/24.webp"
+    "image": "./assets/cards/24.webp?v=20261215"
   },
   {
     "id": "25",
@@ -42,13 +73,19 @@ window.MNEMO_CARDS = Object.freeze([
   },
   {
     "id": "26",
-    "label": "Nobel",
-    "image": "./assets/cards/26.webp"
+    "label": "Niqob",
+    "image": "./assets/cards/26.webp?v=20261215",
+    "revision": 2
   },
   {
     "id": "28",
     "label": "Neft",
     "image": "./assets/cards/28.webp"
+  },
+  {
+    "id": "29",
+    "label": "Nagana",
+    "image": "./assets/cards/29.webp?v=20261215"
   },
   {
     "id": "30",
@@ -229,6 +266,31 @@ window.MNEMO_CARDS = Object.freeze([
     "id": "77",
     "label": "Kaktus",
     "image": "./assets/cards/77.webp"
+  },
+  {
+    "id": "78",
+    "label": "Kofe",
+    "image": "./assets/cards/78.webp?v=20261215"
+  },
+  {
+    "id": "79",
+    "label": "Kenguru",
+    "image": "./assets/cards/79.webp?v=20261215"
+  },
+  {
+    "id": "80",
+    "label": "Fazan",
+    "image": "./assets/cards/80.webp?v=20261215"
+  },
+  {
+    "id": "82",
+    "label": "Fen",
+    "image": "./assets/cards/82.webp?v=20261215"
+  },
+  {
+    "id": "83",
+    "label": "FM radio",
+    "image": "./assets/cards/83.webp?v=20261215"
   },
   {
     "id": "84",

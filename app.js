@@ -35,6 +35,7 @@
   let lastAnswer = null;
   let reviewOnly = false;
   let reviewIds = [];
+  const changedAssociations = new Set();
 
   function validIds(value) {
     return Array.isArray(value) ? [...new Set(value.filter(id => byId.has(id)))] : [];
@@ -44,7 +45,7 @@
     const result = {};
     if (value && typeof value === "object") {
       for (const [id, rating] of Object.entries(value)) {
-        if (byId.has(id) && ["known", "again"].includes(rating)) result[id] = rating;
+        if (byId.has(id) && !changedAssociations.has(id) && ["known", "again"].includes(rating)) result[id] = rating;
       }
     }
     return result;
@@ -53,7 +54,7 @@
   function validReset(value) {
     if (!value || !byId.has(value.current)) return null;
     const restoredRatings = validRatings(value.ratings);
-    const restoredIds = validIds(value.reviewIds);
+    const restoredIds = validIds(value.reviewIds).filter(id => !changedAssociations.has(id));
     const inReview = value.reviewOnly === true && restoredIds.length > 0;
     const active = inReview ? restoredIds : sortedIds;
     return {
@@ -80,45 +81,53 @@
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     if (saved && typeof saved === "object") {
-      const validOrder = Array.isArray(saved.order)
-        && saved.order.length === cards.length
-        && new Set(saved.order).size === cards.length
-        && saved.order.every(id => byId.has(id));
-      if (saved.shuffled === true && validOrder) {
-        order = saved.order;
+      const savedOrder = validIds(saved.order);
+      if (saved.shuffled === true && savedOrder.length) {
+        const previousIds = new Set(savedOrder);
+        order = [...savedOrder, ...sortedIds.filter(id => !previousIds.has(id))];
         shuffled = true;
       }
       const savedIndex = order.indexOf(saved.current);
       if (savedIndex >= 0) index = savedIndex;
       hintSeen = saved.hintSeen === true;
+      const previousVersions = saved.cardVersions && typeof saved.cardVersions === "object" ? saved.cardVersions : {};
+      for (const card of cards) {
+        if ((previousVersions[card.id] || 1) !== (card.revision || 1)) changedAssociations.add(card.id);
+      }
       ratings = validRatings(saved.ratings);
       attempts = Number.isSafeInteger(saved.attempts) && saved.attempts >= 0 ? saved.attempts : 0;
       reviews = validReviews(saved.reviews).filter(item => ratings[item.id] === "again");
-      reviewIds = validIds(saved.reviewIds);
+      reviewIds = validIds(saved.reviewIds).filter(id => !changedAssociations.has(id));
       reviewOnly = saved.reviewOnly === true && reviewIds.length > 0;
       if (reviewOnly && !reviewIds.includes(order[index])) index = order.indexOf(reviewIds[0]);
       completed = saved.completed === true && knownCount() === studyIds().length;
       const undo = saved.lastAnswer;
       if (undo?.kind === "reset" && validReset(undo.state)) {
         lastAnswer = { kind: "reset", state: validReset(undo.state) };
-      } else if (undo && byId.has(undo.id)
+      } else if (undo && byId.has(undo.id) && !changedAssociations.has(undo.id)
         && [null, "known", "again"].includes(undo.previousRating)
         && Number.isSafeInteger(undo.attempts) && undo.attempts >= 0) {
         lastAnswer = {
           id: undo.id, previousRating: undo.previousRating,
-          reviews: validReviews(undo.reviews), attempts: undo.attempts
+          reviews: validReviews(undo.reviews).filter(item => !changedAssociations.has(item.id)), attempts: undo.attempts
         };
+      }
+      if (saved.completed === true && !completed) {
+        const next = nextToStudy();
+        if (next >= 0) index = next;
       }
     }
   } catch {
     // Study still works when browser storage is unavailable.
   }
+  changedAssociations.clear();
 
   function save() {
     try {
       localStorage.setItem(storageKey, JSON.stringify({
         current: order[index], order, shuffled, hintSeen,
-        ratings, reviews, attempts, completed, lastAnswer, reviewOnly, reviewIds
+        ratings, reviews, attempts, completed, lastAnswer, reviewOnly, reviewIds,
+        cardVersions: Object.fromEntries(cards.map(card => [card.id, card.revision || 1]))
       }));
     } catch {
       // Private browsing and storage limits do not block the cards.
