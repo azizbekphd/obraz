@@ -1,6 +1,16 @@
 "use strict";
 window.MNEMO_CARDS = Object.freeze([
   {
+    "id": "00",
+    "label": "Zvezda",
+    "image": "./assets/cards/00.webp?v=20261215c"
+  },
+  {
+    "id": "01",
+    "label": "Zont",
+    "image": "./assets/cards/01.webp?v=20261215c"
+  },
+  {
     "id": "02",
     "label": "Zanjir",
     "image": "./assets/cards/02.webp"
@@ -16,14 +26,54 @@ window.MNEMO_CARDS = Object.freeze([
     "image": "./assets/cards/04.webp"
   },
   {
+    "id": "05",
+    "label": "Zuluk",
+    "image": "./assets/cards/05.webp?v=20261215c"
+  },
+  {
+    "id": "06",
+    "label": "Zebra",
+    "image": "./assets/cards/06.webp?v=20261215c"
+  },
+  {
+    "id": "07",
+    "label": "Znak",
+    "image": "./assets/cards/07.webp?v=20261215c"
+  },
+  {
     "id": "08",
     "label": "Zefir",
     "image": "./assets/cards/08.webp"
   },
   {
+    "id": "09",
+    "label": "Zajigalka",
+    "image": "./assets/cards/09.webp?v=20261215c"
+  },
+  {
     "id": "10",
     "label": "Tuz — karta",
     "image": "./assets/cards/10.webp"
+  },
+  {
+    "id": "11",
+    "label": "To‘ti",
+    "image": "./assets/cards/11.webp?v=20261215c"
+  },
+  {
+    "id": "12",
+    "label": "Tank",
+    "image": "./assets/cards/12.webp?v=20261215c"
+  },
+  {
+    "id": "13",
+    "label": "Tomat",
+    "image": "./assets/cards/13.webp?v=20261215c"
+  },
+  {
+    "id": "14",
+    "label": "Tarvuz",
+    "image": "./assets/cards/14.webp?v=20261215c"
   },
   {
     "id": "15",
@@ -41,6 +91,11 @@ window.MNEMO_CARDS = Object.freeze([
     "image": "./assets/cards/17.webp?v=20261215"
   },
   {
+    "id": "18",
+    "label": "Tefal",
+    "image": "./assets/cards/18.webp?v=20261215c"
+  },
+  {
     "id": "19",
     "label": "Tigr",
     "image": "./assets/cards/19.webp?v=20261215"
@@ -50,6 +105,11 @@ window.MNEMO_CARDS = Object.freeze([
     "label": "Nayza",
     "image": "./assets/cards/20.webp?v=20261215",
     "revision": 2
+  },
+  {
+    "id": "21",
+    "label": "Nutriya",
+    "image": "./assets/cards/21.webp?v=20261215c"
   },
   {
     "id": "22",
@@ -78,6 +138,11 @@ window.MNEMO_CARDS = Object.freeze([
     "revision": 2
   },
   {
+    "id": "27",
+    "label": "Nikulin",
+    "image": "./assets/cards/27.webp?v=20261215c"
+  },
+  {
     "id": "28",
     "label": "Neft",
     "image": "./assets/cards/28.webp"
@@ -94,8 +159,9 @@ window.MNEMO_CARDS = Object.freeze([
   },
   {
     "id": "31",
-    "label": "Matiz",
-    "image": "./assets/cards/31.webp"
+    "label": "Motosikl",
+    "image": "./assets/cards/31.webp?v=20261215c",
+    "revision": 2
   },
   {
     "id": "32",
@@ -123,6 +189,11 @@ window.MNEMO_CARDS = Object.freeze([
     "image": "./assets/cards/36.webp"
   },
   {
+    "id": "37",
+    "label": "Makbuk",
+    "image": "./assets/cards/37.webp?v=20261215c"
+  },
+  {
     "id": "39",
     "label": "Megafon",
     "image": "./assets/cards/39.webp"
@@ -133,9 +204,19 @@ window.MNEMO_CARDS = Object.freeze([
     "image": "./assets/cards/40.webp"
   },
   {
+    "id": "41",
+    "label": "Rotveyler",
+    "image": "./assets/cards/41.webp?v=20261215c"
+  },
+  {
     "id": "42",
     "label": "Ronaldu",
     "image": "./assets/cards/42.webp"
+  },
+  {
+    "id": "43",
+    "label": "Rembo",
+    "image": "./assets/cards/43.webp?v=20261215c"
   },
   {
     "id": "44",
@@ -164,18 +245,25 @@ window.MNEMO_CARDS = Object.freeze([
   },
   {
     "id": "49",
-    "label": "Rogatka",
-    "image": "./assets/cards/49.webp"
+    "label": "Rulet",
+    "image": "./assets/cards/49.webp?v=20261215c",
+    "revision": 2
   },
   {
     "id": "50",
     "label": "Lazer",
-    "image": "./assets/cards/50.webp"
+    "image": "./assets/cards/50.webp?v=20261215c"
   },
   {
     "id": "51",
-    "label": "Latta",
-    "image": "./assets/cards/51.webp"
+    "label": "Loto",
+    "image": "./assets/cards/51.webp?v=20261215c",
+    "revision": 2
+  },
+  {
+    "id": "52",
+    "label": "Lenin",
+    "image": "./assets/cards/52.webp?v=20261215c"
   },
   {
     "id": "53",
@@ -201,6 +289,16 @@ window.MNEMO_CARDS = Object.freeze([
     "id": "57",
     "label": "Lak",
     "image": "./assets/cards/57.webp"
+  },
+  {
+    "id": "58",
+    "label": "Lift",
+    "image": "./assets/cards/58.webp?v=20261215c"
+  },
+  {
+    "id": "59",
+    "label": "Lego",
+    "image": "./assets/cards/59.webp?v=20261215c"
   },
   {
     "id": "60",
@@ -233,6 +331,11 @@ window.MNEMO_CARDS = Object.freeze([
     "image": "./assets/cards/66.webp"
   },
   {
+    "id": "67",
+    "label": "Book",
+    "image": "./assets/cards/67.webp?v=20261215c"
+  },
+  {
     "id": "68",
     "label": "Bufet",
     "image": "./assets/cards/68.webp"
@@ -258,9 +361,24 @@ window.MNEMO_CARDS = Object.freeze([
     "image": "./assets/cards/72.webp"
   },
   {
+    "id": "73",
+    "label": "Komod varani",
+    "image": "./assets/cards/73.webp?v=20261215c"
+  },
+  {
+    "id": "74",
+    "label": "Krab",
+    "image": "./assets/cards/74.webp?v=20261215c"
+  },
+  {
     "id": "75",
     "label": "Kola",
     "image": "./assets/cards/75.webp"
+  },
+  {
+    "id": "76",
+    "label": "Kobra",
+    "image": "./assets/cards/76.webp?v=20261215c"
   },
   {
     "id": "77",
@@ -281,6 +399,11 @@ window.MNEMO_CARDS = Object.freeze([
     "id": "80",
     "label": "Fazan",
     "image": "./assets/cards/80.webp?v=20261215"
+  },
+  {
+    "id": "81",
+    "label": "Fata",
+    "image": "./assets/cards/81.webp?v=20261215c"
   },
   {
     "id": "82",
@@ -319,8 +442,9 @@ window.MNEMO_CARDS = Object.freeze([
   },
   {
     "id": "89",
-    "label": "Fugu",
-    "image": "./assets/cards/89.webp"
+    "label": "Fugas",
+    "image": "./assets/cards/89.webp?v=20261215c",
+    "revision": 2
   },
   {
     "id": "90",
@@ -333,6 +457,11 @@ window.MNEMO_CARDS = Object.freeze([
     "image": "./assets/cards/91.webp"
   },
   {
+    "id": "92",
+    "label": "Gnom",
+    "image": "./assets/cards/92.webp?v=20261215c"
+  },
+  {
     "id": "93",
     "label": "Gumma",
     "image": "./assets/cards/93.webp?v=2"
@@ -341,6 +470,11 @@ window.MNEMO_CARDS = Object.freeze([
     "id": "94",
     "label": "Gorilla",
     "image": "./assets/cards/94.webp"
+  },
+  {
+    "id": "95",
+    "label": "Golub",
+    "image": "./assets/cards/95.webp?v=20261215c"
   },
   {
     "id": "96",
