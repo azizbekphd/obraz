@@ -1,6 +1,6 @@
 # Obraz
 
-98 ta son → obraz flip-kartochkasi. Telefon va planshet uchun.
+99 ta son → obraz flip-kartochkasi. Telefon va planshet uchun.
 
 - Kartochkani bosing — rasm ochiladi.
 - O‘ngga suring yoki ✓ ni bosing — to‘g‘ri topdingiz, kartochka shu mashqdan chiqadi.

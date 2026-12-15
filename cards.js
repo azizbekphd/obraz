@@ -195,6 +195,11 @@ window.MNEMO_CARDS = Object.freeze([
     "image": "./assets/cards/37.webp?v=20261215c"
   },
   {
+    "id": "38",
+    "label": "MaFtuna",
+    "image": "./assets/cards/38.webp?v=20261215f"
+  },
+  {
     "id": "39",
     "label": "Megafon",
     "image": "./assets/cards/39.webp"
@@ -445,7 +450,7 @@ window.MNEMO_CARDS = Object.freeze([
   {
     "id": "89",
     "label": "Figurist",
-    "image": "./assets/cards/89.webp?v=20261215e",
+    "image": "./assets/cards/89.webp?v=20261215f",
     "revision": 4
   },
   {
