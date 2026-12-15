@@ -1,6 +1,6 @@
 # Obraz
 
-99 ta son → obraz flip-kartochkasi. Telefon va planshet uchun.
+100 ta son → obraz flip-kartochkasi. Telefon va planshet uchun.
 
 - Kartochkani bosing — rasm ochiladi.
 - O‘ngga suring yoki ✓ ni bosing — to‘g‘ri topdingiz, kartochka shu mashqdan chiqadi.
@@ -15,7 +15,7 @@
 Yuqoridagi hisoblagich topilgan kartochkalarni sanaydi. Hammasi topilgach,
 kartochkani bosib yangi mashqni boshlash mumkin. Natijalar, takrorlash navbati,
 oxirgi ochilgan kartochka va tartib shu brauzerda eslab qolinadi.
-Rasmlarning oxirgi tuzatilgan variantlari ishlatilgan. 61 kiritilmagan.
+Rasmlarning oxirgi tuzatilgan variantlari ishlatilgan. 00–99 oralig‘idagi barcha 100 ta son kiritilgan.
 Tayyor bo‘lmagan sonlar ro‘yxatda ko‘rsatilmaydi.
 
 ## GitHub Pages’ga qo‘yish

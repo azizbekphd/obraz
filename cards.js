@@ -313,6 +313,11 @@ window.MNEMO_CARDS = Object.freeze([
     "image": "./assets/cards/60.webp"
   },
   {
+    "id": "61",
+    "label": "Batman",
+    "image": "./assets/cards/61.webp?v=20261215g"
+  },
+  {
     "id": "62",
     "label": "Banan",
     "image": "./assets/cards/62.webp"
