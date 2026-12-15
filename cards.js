@@ -3,7 +3,7 @@ window.MNEMO_CARDS = Object.freeze([
   {
     "id": "00",
     "label": "Zvezda",
-    "image": "./assets/cards/00.webp?v=20261215c"
+    "image": "./assets/cards/00.webp?v=20261215d"
   },
   {
     "id": "01",
@@ -93,7 +93,8 @@ window.MNEMO_CARDS = Object.freeze([
   {
     "id": "18",
     "label": "Tefal",
-    "image": "./assets/cards/18.webp?v=20261215c"
+    "image": "./assets/cards/18.webp?v=20261215d",
+    "revision": 2
   },
   {
     "id": "19",
@@ -140,7 +141,7 @@ window.MNEMO_CARDS = Object.freeze([
   {
     "id": "27",
     "label": "Nikulin",
-    "image": "./assets/cards/27.webp?v=20261215c"
+    "image": "./assets/cards/27.webp?v=20261215d"
   },
   {
     "id": "28",
@@ -225,8 +226,9 @@ window.MNEMO_CARDS = Object.freeze([
   },
   {
     "id": "45",
-    "label": "Rul",
-    "image": "./assets/cards/45.webp"
+    "label": "Rulet",
+    "image": "./assets/cards/45.webp?v=20261215d",
+    "revision": 2
   },
   {
     "id": "46",
@@ -245,9 +247,9 @@ window.MNEMO_CARDS = Object.freeze([
   },
   {
     "id": "49",
-    "label": "Rulet",
-    "image": "./assets/cards/49.webp?v=20261215c",
-    "revision": 2
+    "label": "Rogatka",
+    "image": "./assets/cards/49.webp?v=20261215d",
+    "revision": 3
   },
   {
     "id": "50",
@@ -442,9 +444,9 @@ window.MNEMO_CARDS = Object.freeze([
   },
   {
     "id": "89",
-    "label": "Fugas",
-    "image": "./assets/cards/89.webp?v=20261215c",
-    "revision": 2
+    "label": "Falshfeyyer",
+    "image": "./assets/cards/89.webp?v=20261215d",
+    "revision": 3
   },
   {
     "id": "90",
